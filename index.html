@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ഓൺലൈൻ MCQ പരീക്ഷ - അബ്ബാസിയ കാലഘട്ടം</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. ലോഗിൻ സ്ക്രീൻ -->
+  <div id="login-screen" class="container card">
+    <h1>ഓൺലൈൻ MCQ പരീക്ഷ</h1>
+    <p class="subtitle">വിഷയം: അബ്ബാസിയ കാലഘട്ടവും ശാസ്ത്രീയ പുരോഗതിയും</p>
+
+    <div class="rules-box">
+      <h3>പരീക്ഷാ നിർദ്ദേശങ്ങൾ (ശ്രദ്ധയോടെ വായിക്കുക)</h3>
+      <ul>
+        <li>ആകെ <strong>33 ചോദ്യങ്ങൾ</strong> നൽകും; അതിൽ <strong>25 ചോദ്യങ്ങൾക്ക്</strong> ഉത്തരം നൽകണം (ആകെ <strong>20 മാർക്ക്</strong>).</li>
+        <li><strong>വിഭാഗം A (0.5 മാർക്ക്):</strong> 13-ൽ 10 എണ്ണം | <strong>വിഭാഗം B (1 മാർക്ക്):</strong> 20-ൽ 15 എണ്ണം.</li>
+        <li>പരീക്ഷാ സമയം: <strong>30 മിനിറ്റ്</strong>. സമയം കഴിഞ്ഞാൽ ഓട്ടോമാറ്റിക്കായി സബ്മിറ്റ് ആകും.</li>
+        <li class="danger-text"><strong>മുന്നറിയിപ്പ്:</strong> വേറെ ടാബ് തുറക്കുകയോ, ബ്രൗസർ മിനിമൈസ് ചെയ്യുകയോ, ടാബ് ക്ലോസ് ചെയ്യുകയോ ചെയ്താൽ പരീക്ഷ ഉടൻ ഓട്ടോമാറ്റിക്കായി സബ്മിറ്റ് ആകുന്നതാണ്!</li>
+        <li>ഒരു കുട്ടിക്ക് <strong>ഒരിക്കൽ മാത്രമേ</strong> പരീക്ഷ എഴുതാൻ കഴിയൂ.</li>
+      </ul>
+    </div>
+
+    <form id="login-form">
+      <label for="roll-no">റോൾ നമ്പർ തിരഞ്ഞെടുക്കുക (1 - 20)</label>
+      <select id="roll-no" required>
+        <option value="">-- റോൾ നമ്പർ --</option>
+      </select>
+
+      <label for="student-name">വിദ്യാർത്ഥിയുടെ പൂർണ്ണനാമം</label>
+      <input type="text" id="student-name" placeholder="നിങ്ങളുടെ പേര് എഴുതുക" required />
+
+      <label for="student-email">വിദ്യാർത്ഥിയുടെ ഇമെയിൽ (റിസൾട്ടും ശരിയുത്തരങ്ങളും ലഭിക്കാൻ)</label>
+      <input type="email" id="student-email" placeholder="example@gmail.com" required />
+
+      <p id="login-error" class="error-msg hidden"></p>
+      <button type="submit" id="start-btn" class="btn primary">പരീക്ഷ ആരംഭിക്കുക</button>
+    </form>
+  </div>
+
+  <!-- 2. പരീക്ഷാ സ്ക്രീൻ -->
+  <div id="exam-screen" class="hidden">
+    <header class="sticky-bar">
+      <div class="bar-info">
+        <span id="header-student"></span>
+        <span id="timer-badge" class="badge timer">30:00</span>
+      </div>
+      <div class="bar-counters">
+        <span class="badge">വിഭാഗം A (0.5M): <strong id="count-a">0</strong>/10</span>
+        <span class="badge">വിഭാഗം B (1M): <strong id="count-b">0</strong>/15</span>
+        <span class="badge total">ആകെ: <strong id="count-total">0</strong>/25</span>
+      </div>
+    </header>
+
+    <div id="toast-msg" class="toast hidden"></div>
+
+    <main class="container">
+      <section class="exam-section">
+        <h2 class="section-title">വിഭാഗം A: 0.5 മാർക്ക് ചോദ്യങ്ങൾ (13 എണ്ണത്തിൽ ഏതെങ്കിലും 10 എണ്ണത്തിന് ഉത്തരം നൽകുക)</h2>
+        <div id="section-a-container"></div>
+      </section>
+
+      <section class="exam-section">
+        <h2 class="section-title">വിഭാഗം B: 1 മാർക്ക് ചോദ്യങ്ങൾ (20 എണ്ണത്തിൽ ഏതെങ്കിലും 15 എണ്ണത്തിന് ഉത്തരം നൽകുക)</h2>
+        <div id="section-b-container"></div>
+      </section>
+
+      <div class="submit-area">
+        <button id="open-confirm-btn" class="btn success">പരീക്ഷ സബ്മിറ്റ് ചെയ്യുക</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- കസ്റ്റം കൺഫർമേഷൻ മോഡൽ (Browser confirm ഉപയോഗിച്ചാൽ blur ആകുന്നത് ഒഴിവാക്കാൻ) -->
+  <div id="confirm-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>പരീക്ഷ സബ്മിറ്റ് ചെയ്യട്ടെ?</h3>
+      <p id="confirm-summary"></p>
+      <div class="modal-actions">
+        <button id="cancel-submit-btn" class="btn secondary">തിരികെ പോവുക</button>
+        <button id="final-submit-btn" class="btn success">അതെ, സബ്മിറ്റ് ചെയ്യുക</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. റിസൾട്ട് & ആൻസർ കീ സ്ക്രീൻ -->
+  <div id="result-screen" class="container card hidden">
+    <h1>പരീക്ഷ പൂർത്തിയായി</h1>
+    <div class="score-box">
+      <p id="result-student-info"></p>
+      <div class="big-score">ലഭിച്ച മാർക്ക്: <span id="final-score">0</span> / 20</div>
+      <p id="submit-reason-text"></p>
+      <p id="email-status-text" class="info-note">ഉസ്താദിന്റെ മെയിലിലേക്കും നിങ്ങളുടെ മെയിലിലേക്കും റിസൾട്ടും ശരിയുത്തരങ്ങളും അയച്ചുകൊണ്ടിരിക്കുന്നു...</p>
+    </div>
+
+    <h2>നിങ്ങളുടെ ഉത്തരങ്ങളും ശരിയുത്തരങ്ങളും</h2>
+    <div id="review-container"></div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
